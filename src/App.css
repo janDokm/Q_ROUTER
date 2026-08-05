@@ -1,0 +1,393 @@
+:root {
+  --bg-primary: #0f1117;
+  --bg-secondary: #1a1d27;
+  --bg-card: #20243a;
+  --accent-gold: #ffd700;
+  --accent-gold-dim: rgba(255, 215, 0, 0.15);
+  --accent-gray: #9e9e9e;
+  --text-primary: #e8eaf0;
+  --text-secondary: #8b8fa8;
+  --border: #2a2d3e;
+  --error: #ff4d4f;
+  --warning: #faad14;
+  --success: #52c41a;
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout                                                               */
+/* ------------------------------------------------------------------ */
+
+.routing-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.map-container {
+  flex: 1;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Controls panel                                                       */
+/* ------------------------------------------------------------------ */
+
+.controls-panel {
+  width: 340px;
+  min-width: 340px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.panel-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.panel-header p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.panel-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Input group                                                          */
+/* ------------------------------------------------------------------ */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.location-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.location-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.location-input:focus {
+  border-color: var(--accent-gold);
+}
+
+.location-input.has-value {
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Button                                                               */
+/* ------------------------------------------------------------------ */
+
+.compute-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent-gold);
+  color: #0f1117;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: 0.02em;
+}
+
+.compute-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.compute-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.compute-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.compute-btn.loading {
+  position: relative;
+  color: transparent;
+}
+
+.compute-btn.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #0f1117;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Route info card                                                      */
+/* ------------------------------------------------------------------ */
+
+.route-info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-info-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.route-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.route-stat-label {
+  color: var(--text-secondary);
+}
+
+.route-stat-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.method-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.method-badge.dqn {
+  background: var(--accent-gold-dim);
+  color: var(--accent-gold);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.method-badge.fallback {
+  background: rgba(250, 173, 20, 0.15);
+  color: var(--warning);
+  border: 1px solid rgba(250, 173, 20, 0.3);
+}
+
+.method-badge.dijkstra {
+  background: rgba(158, 158, 158, 0.15);
+  color: var(--accent-gray);
+  border: 1px solid rgba(158, 158, 158, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Error banner                                                         */
+/* ------------------------------------------------------------------ */
+
+.error-banner {
+  background: rgba(255, 77, 79, 0.1);
+  border: 1px solid rgba(255, 77, 79, 0.3);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: var(--error);
+  line-height: 1.4;
+}
+
+/* ------------------------------------------------------------------ */
+/* Legend                                                               */
+/* ------------------------------------------------------------------ */
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-line {
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-line.gold {
+  background: var(--accent-gold);
+}
+
+.legend-line.gray {
+  background: var(--accent-gray);
+}
+
+/* ------------------------------------------------------------------ */
+/* Divider                                                              */
+/* ------------------------------------------------------------------ */
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hint text                                                            */
+/* ------------------------------------------------------------------ */
+
+.hint-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hint-text strong {
+  color: var(--accent-gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Google Maps autocomplete override                                    */
+/* ------------------------------------------------------------------ */
+
+.pac-container {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  font-family: 'Inter', sans-serif !important;
+  margin-top: 4px;
+}
+
+.pac-item {
+  border-top: 1px solid var(--border) !important;
+  padding: 8px 14px !important;
+  color: var(--text-secondary) !important;
+  cursor: pointer;
+  font-size: 0.8rem !important;
+}
+
+.pac-item:first-child {
+  border-top: none !important;
+}
+
+.pac-item:hover,
+.pac-item-selected {
+  background: var(--bg-secondary) !important;
+}
+
+.pac-item-query {
+  color: var(--text-primary) !important;
+  font-size: 0.85rem !important;
+}
+
+.pac-icon {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Map loading overlay                                                  */
+/* ------------------------------------------------------------------ */
+
+.map-loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  gap: 10px;
+}
+
+.map-loading::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}

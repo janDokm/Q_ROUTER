@@ -1,0 +1,22 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Environment secrets ---
+.env
+
+# --- Node / frontend build ---
+node_modules/
+dist/
+.vite/
+
+# --- OSMnx graph cache (regenerated automatically on first run) ---
+backend/cache/
+backend/graph_*.graphml
+
+# --- OS ---
+.DS_Store
+Thumbs.db
